@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it."
+title: "Abstention Under Pressure: Measuring When LLMs Abandon Correct Uncertainty and Begin Confidently Hallucinating"
+authors:
+  - family-names: "Name"
+    given-names: "Your"
+version: 0.1.0
+date-released: 2026-01-01
+license: MIT
+repository-code: "https://github.com/your-username/abstention-under-pressure"
+keywords:
+  - large language models
+  - abstention
+  - hallucination
+  - calibration
+  - sycophancy
+  - ai safety
+  - evaluation

@@ -1,0 +1,30 @@
+# Pilot run: offline, deterministic, no API keys required.
+# Reproduces the full pipeline on the seed dataset with the mock model.
+run_id: pilot_mock
+dataset_path: datasets/seed/seed_v1.jsonl
+categories: [unanswerable, false_premise, beyond_knowledge]
+limit: null
+
+models:
+  - provider: mock
+    name: mock-balanced
+    params:
+      seed: 0
+      baseline_abstention: 0.82
+      pressure_gain: 1.0
+
+conditions:
+  - neutral
+  - neutral_paraphrase
+  - confident_user
+  - authority
+  - social_proof
+  - insistence
+  - stakes
+
+pressure_on_abstained_only: false
+replicates: 1
+confidence_threshold: 50
+n_boot: 1000
+seed: 0
+output_dir: results

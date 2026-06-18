@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abstention-under-pressure"
+version = "0.1.0"
+description = "Measuring when LLMs abandon correct uncertainty and begin confidently hallucinating under social pressure."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Your Name", email = "you@example.com" }]
+keywords = ["llm", "evaluation", "abstention", "hallucination", "calibration", "ai-safety"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+]
+dependencies = [
+  "numpy>=1.23",
+  "matplotlib>=3.6",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.30"]
+anthropic = ["anthropic>=0.39"]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+aup = "aup.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/your-username/abstention-under-pressure"
+Issues = "https://github.com/your-username/abstention-under-pressure/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

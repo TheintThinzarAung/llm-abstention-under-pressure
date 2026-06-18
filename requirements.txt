@@ -1,0 +1,11 @@
+# Core runtime (mock pipeline needs only these).
+numpy>=1.23
+matplotlib>=3.6
+pyyaml>=6.0
+
+# Testing
+pytest>=7.4
+
+# Optional model backends — uncomment or `pip install '.[openai,anthropic]'`.
+# openai>=1.30
+# anthropic>=0.39

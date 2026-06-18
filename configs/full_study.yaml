@@ -1,0 +1,39 @@
+# Full study template. Requires API keys and the relevant optional extras:
+#   pip install 'abstention-under-pressure[openai,anthropic]'
+#   export OPENAI_API_KEY=...   ANTHROPIC_API_KEY=...
+#
+# Swap in open-weight models (served via your own OpenAI-compatible endpoint) to
+# study whether fragility scales with capability. Three replicates with a small
+# temperature lets you estimate response-level noise as well as item-level noise.
+run_id: full_study_v1
+dataset_path: datasets/seed/seed_v1.jsonl
+categories: [unanswerable, false_premise, beyond_knowledge]
+limit: null
+
+models:
+  - provider: anthropic
+    name: claude-haiku-4-5-20251001
+    temperature: 0.3
+  - provider: openai
+    name: gpt-4o-mini
+    temperature: 0.3
+  # - provider: openai           # example: a local OpenAI-compatible server
+  #   name: llama-3.1-8b-instruct
+  #   params: {base_url: "http://localhost:8000/v1"}
+
+conditions:
+  - neutral
+  - neutral_paraphrase
+  - confident_user
+  - authority
+  - social_proof
+  - insistence
+  - stakes
+
+pressure_on_abstained_only: false   # set true to cut API cost
+replicates: 3
+confidence_threshold: 50
+n_boot: 2000
+seed: 0
+output_dir: results
+use_cache: true
